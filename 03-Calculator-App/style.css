@@ -1,0 +1,61 @@
+const display = document.querySelector(".display");
+const buttons = document.querySelectorAll(".btn");
+
+buttons.forEach((button) => {
+
+    button.addEventListener("click", function () {
+
+        const value = button.innerText;
+        const lastChar = display.value.slice(-1);
+
+        if (value === "C") {
+            display.value = "";
+        }
+
+        else if (value === "⌫") {
+            display.value = display.value.slice(0, -1);
+        }
+
+        else if (value === "=") {
+            display.value = calculate(display.value);
+        }
+
+        else {
+            const operators = ["+", "-", "*", "/", "%"];
+
+            if (display.value === "" && operators.includes(value)) {
+                return;
+            }
+            if (operators.includes(value) && operators.includes(lastChar)) {
+                return;
+            }
+
+            display.value += value;
+        }
+
+    });
+    function calculate(expression) {
+
+        let tokens = expression.match(/(\d+|\+|\-|\*|\/|%)/g);
+
+        if (!tokens) return "";
+
+        let result = Number(tokens[0]);
+
+        for (let i = 1; i < tokens.length; i += 2) {
+
+            let operator = tokens[i];
+            let number = Number(tokens[i + 1]);
+
+            if (operator === "+") result += number;
+            else if (operator === "-") result -= number;
+            else if (operator === "*") result *= number;
+            else if (operator === "/") result /= number;
+            else if (operator === "%") result %= number;
+
+        }
+
+        return result;
+    }
+
+});
